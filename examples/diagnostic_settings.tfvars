@@ -11,6 +11,16 @@ diagnostic_settings = {
       }
     }
   }
+  setting2 = {
+    name               = "TestSetting2"
+    log_analytics_ref  = "testw1"
+    target_resource_id = "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/rg-test-dv-ne-01/providers/Microsoft.Storage/storageAccounts/sttestdvne01/blobServices/default"
+    logs = {
+      log1 = {
+        category = "StorageRead"
+      }
+    }
+  }
 }
 
 
