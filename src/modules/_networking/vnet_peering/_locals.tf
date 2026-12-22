@@ -1,17 +1,29 @@
 locals {
-  vnet_left = try(
-    var.resources[
+  # try() on a whole network is unknown while any of its subnets is, which would replace
+  # the peerings, so each attribute is looked up on its own.
+  vnet_left = {
+    id = try(var.resources[
       try(var.settings.vnet_left_lz_key, var.client_config.landingzone_key)
-    ].virtual_networks[var.settings.vnet_left_ref],
-    null
-  )
+    ].virtual_networks[var.settings.vnet_left_ref].id, null)
+    name = try(var.resources[
+      try(var.settings.vnet_left_lz_key, var.client_config.landingzone_key)
+    ].virtual_networks[var.settings.vnet_left_ref].name, null)
+    resource_group_name = try(var.resources[
+      try(var.settings.vnet_left_lz_key, var.client_config.landingzone_key)
+    ].virtual_networks[var.settings.vnet_left_ref].resource_group_name, null)
+  }
 
-  vnet_right = try(
-    var.resources[
+  vnet_right = {
+    id = try(var.resources[
       try(var.settings.vnet_right_lz_key, var.client_config.landingzone_key)
-    ].virtual_networks[var.settings.vnet_right_ref],
-    null
-  )
+    ].virtual_networks[var.settings.vnet_right_ref].id, null)
+    name = try(var.resources[
+      try(var.settings.vnet_right_lz_key, var.client_config.landingzone_key)
+    ].virtual_networks[var.settings.vnet_right_ref].name, null)
+    resource_group_name = try(var.resources[
+      try(var.settings.vnet_right_lz_key, var.client_config.landingzone_key)
+    ].virtual_networks[var.settings.vnet_right_ref].resource_group_name, null)
+  }
 
 
   direction = try(var.settings.direction, "<->")
