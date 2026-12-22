@@ -22,4 +22,15 @@ resource "azurerm_private_endpoint" "main" {
       private_dns_zone_ids = local.dns_zone_ids
     }
   }
+
+  dynamic "ip_configuration" {
+    for_each = try(var.settings.private_endpoint.ip_configuration, {})
+
+    content {
+      name               = ip_configuration.value.name
+      private_ip_address = ip_configuration.value.private_ip_address
+      subresource_name   = try(ip_configuration.value.subresource_name, null)
+      member_name        = try(ip_configuration.value.member_name, null)
+    }
+  }
 }
