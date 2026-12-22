@@ -76,4 +76,11 @@ resource "azurerm_key_vault_secret" "admin_password" {
   name         = try(var.settings.custom_secret_name, "${var.settings.name}-${var.settings.administrator_login}")
   value        = random_password.admin[0].result
   key_vault_id = local.key_vault_id
+
+  # Key Vault owns the value after creation, so rotations outside Terraform are kept.
+  # Regenerating random_password also resets the server, so the secret must follow it.
+  lifecycle {
+    ignore_changes       = [value, tags]
+    replace_triggered_by = [random_password.admin[count.index]]
+  }
 }
