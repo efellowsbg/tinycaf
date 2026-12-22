@@ -213,3 +213,11 @@ output "automation_jobs_schedules" {
 output "azuread_administrative_units" {
   value = module.azuread_administrative_units
 }
+
+output "firewalls" {
+  value = module.firewalls
+}
+
+output "firewall_policies" {
+  value = module.firewall_policies
+}
