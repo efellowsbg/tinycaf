@@ -6,6 +6,7 @@ resource "azurerm_virtual_network_peering" "left_to_right" {
   virtual_network_name      = local.vnet_left.name
   remote_virtual_network_id = local.vnet_right.id
   use_remote_gateways       = try(var.settings.use_remote_gateways, false)
+  allow_forwarded_traffic   = try(var.settings.allow_forwarded_traffic, false)
 }
 
 resource "azurerm_virtual_network_peering" "right_to_left" {

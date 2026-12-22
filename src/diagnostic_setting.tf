@@ -7,6 +7,7 @@ module "diagnostic_settings" {
   resources = merge(
     {
       (var.landingzone.key) = {
+        firewalls                = module.firewalls
         keyvaults                = module.keyvaults
         log_analytics_workspaces = module.log_analytics_workspaces
         storage_accounts         = module.storage_accounts

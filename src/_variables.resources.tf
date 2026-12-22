@@ -123,3 +123,7 @@ variable "automation_jobs_schedules" { default = {} }
 variable "azuread_administrative_units" { default = {} }
 
 variable "mssql_servers" { default = {} }
+
+variable "firewalls" { default = {} }
+
+variable "firewall_policies" { default = {} }

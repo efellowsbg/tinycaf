@@ -527,3 +527,50 @@ module "subnet_network_security_group_associations" {
     landingzone_key = var.landingzone.key
   }
 }
+
+module "firewall_policies" {
+  source   = "./modules/_networking/firewall_policy"
+  for_each = var.firewall_policies
+
+  settings        = each.value
+  global_settings = local.global_settings
+
+  resources = merge(
+    {
+      (var.landingzone.key) = {
+        resource_groups = module.resource_groups
+      }
+    },
+    {
+      for k, v in module.remote_states : k => v.outputs
+    }
+  )
+  client_config = {
+    landingzone_key = var.landingzone.key
+  }
+}
+
+module "firewalls" {
+  source   = "./modules/_networking/firewall"
+  for_each = var.firewalls
+
+  settings        = each.value
+  global_settings = local.global_settings
+
+  resources = merge(
+    {
+      (var.landingzone.key) = {
+        resource_groups   = module.resource_groups
+        virtual_networks  = module.virtual_networks
+        public_ips        = module.public_ips
+        firewall_policies = module.firewall_policies
+      }
+    },
+    {
+      for k, v in module.remote_states : k => v.outputs
+    }
+  )
+  client_config = {
+    landingzone_key = var.landingzone.key
+  }
+}
