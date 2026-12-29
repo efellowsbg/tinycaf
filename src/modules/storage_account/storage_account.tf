@@ -71,6 +71,14 @@ resource "azurerm_storage_account" "main" {
         }
       }
 
+      dynamic "container_delete_retention_policy" {
+        for_each = can(var.settings.blob_properties.container_delete_retention_policy) ? [1] : []
+
+        content {
+          days = try(var.settings.blob_properties.container_delete_retention_policy.days, null)
+        }
+      }
+
       dynamic "restore_policy" {
         for_each = can(var.settings.blob_properties.restore_policy) ? [1] : []
 
