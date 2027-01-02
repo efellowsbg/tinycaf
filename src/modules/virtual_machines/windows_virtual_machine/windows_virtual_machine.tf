@@ -1,13 +1,14 @@
 resource "azurerm_windows_virtual_machine" "main" {
-  name                  = var.settings.name
-  resource_group_name   = local.resource_group_name
-  location              = local.location
-  admin_username        = var.settings.admin_username
-  computer_name         = try(var.settings.computer_name, null)
-  admin_password        = random_password.admin.result
-  size                  = var.settings.size
-  network_interface_ids = local.network_interface_ids
-  tags                  = local.tags
+  name                       = var.settings.name
+  resource_group_name        = local.resource_group_name
+  location                   = local.location
+  admin_username             = var.settings.admin_username
+  computer_name              = try(var.settings.computer_name, null)
+  admin_password             = random_password.admin.result
+  size                       = var.settings.size
+  network_interface_ids      = local.network_interface_ids
+  encryption_at_host_enabled = try(var.settings.encryption_at_host_enabled, null)
+  tags                       = local.tags
   dynamic "plan" {
     for_each = can(var.settings.plan) ? [1] : []
     content {
